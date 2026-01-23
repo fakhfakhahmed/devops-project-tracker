@@ -118,12 +118,12 @@ const startServer = async () => {
         // Connect to database
         await connectDB();
 
-        // Start HTTP server
-        server = app.listen(PORT, () => {
+        // Start HTTP server (bind to 0.0.0.0 for Kubernetes)
+        server = app.listen(PORT, '0.0.0.0', () => {
             console.log(`🚀 Auth Service running on port ${PORT}`);
-            console.log(`📊 Health: http://localhost:${PORT}/health`);
-            console.log(`✅ Ready: http://localhost:${PORT}/ready`);
-            console.log(`📈 Metrics: http://localhost:${PORT}/metrics`);
+            console.log(`📊 Health: http://0.0.0.0:${PORT}/health`);
+            console.log(`✅ Ready: http://0.0.0.0:${PORT}/ready`);
+            console.log(`📈 Metrics: http://0.0.0.0:${PORT}/metrics`);
         });
     } catch (error) {
         console.error('Failed to start server:', error);
